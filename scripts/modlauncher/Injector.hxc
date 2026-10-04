@@ -32,9 +32,11 @@ class Injector extends ScriptedModule {
 			return;
 		}
 		
-		ModuleHandler.getModule("modlauncher.menus.LauncherMenu").scriptCall("setup");
-		
-		injected = true;
+		var launcher = ModuleHandler.getModule("modlauncher.menus.LauncherMenu");
+		if (launcher != null) {
+			launcher.scriptCall("setup");
+			injected = true;
+		}
 	}
 	
 	private function destroy():Void {
@@ -42,7 +44,10 @@ class Injector extends ScriptedModule {
 			return;
 		}
 		
-		ModuleHandler.getModule("modlauncher.menus.LauncherMenu").scriptCall("destroy");
+		var launcher = ModuleHandler.getModule("modlauncher.menus.LauncherMenu");
+		if (launcher != null) {
+			launcher.scriptCall("destroy");
+		}
 		
 		injected = false;
 	}
