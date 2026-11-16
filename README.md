@@ -13,6 +13,8 @@ Just drag `modlauncher.zip` into your mods folder and you're good to go!
 
 When in the main menu, press `TAB` to open the launcher UI and your `BACK` key to close it. While it's open, you'll see banners of any mods that have bound to the launcher. You can navigate between them with your `UI_LEFT` and `UI_RIGHT` keys, and press your `ACCEPT` key to "launch" the selected mod. You can also cancel the selection by pressing `BACK` before the state transition starts.
 
+On mobile (Android / iOS), tap the launcher icon in the top-right corner of the main menu to open it instead.
+
 ---
 
 ## Screenshots

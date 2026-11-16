@@ -155,7 +155,7 @@ class LauncherMenu extends ScriptedModule {
 						entryCamera.x = left ? -FlxG.width : FlxG.width;
 						FlxTween.globalManager.tween(entryCamera, {x: 0}, 0.2, {ease: FlxEase.expoOut});
 						
-						FunkinSound.load(Paths.sound("scrollMenu"), 0.75, false, true, true);
+						FunkinSound.load(Paths.sound("ui/main-menu/scroll-Menu"), 0.75, false, true, true);
 						
 						entry.onFocus(entry);
 					},
@@ -241,7 +241,7 @@ class LauncherMenu extends ScriptedModule {
 		
 		FlxG.camera.filters.push(saturationShaderFilter = new ShaderFilter(saturationShader = ScriptedFlxRuntimeShader.init("be.shader.shaders.SaturationShader")));
 		
-		music = FunkinSound.load(Paths.music("chartEditorLoop/chartEditorLoop"), 0, true, true, true);
+		music = FunkinSound.load(Paths.music("modlauncher/loopMenu"), 0, true, true, true);
 		
 		menu = ModuleHandler.getModule("be.menu.Menu").scriptCall("new_Menu", [{
 			items: menuItems,
@@ -550,7 +550,7 @@ class LauncherMenu extends ScriptedModule {
 		FlxG.cameras.add(extraCam, false);
 		
 		button = new FlxSprite();
-		button.loadGraphic(Paths.image("icon"));
+		button.loadGraphic(Paths.image("modlauncher/icon"));
 		button.scale.set(0.5, 0.5);
 		button.updateHitbox();
 		button.x = FlxG.width - button.width - 50;
@@ -568,7 +568,7 @@ class LauncherMenu extends ScriptedModule {
 		}
 		
 		if (menu.enabled && !selecting && launcherEntries.length > 0) {
-			var mousePos = FlxG.mouse.getScreenPosition(camUI);
+			var mousePos = FlxG.mouse.getWorldPosition(camUI);
 			var pressed:Bool = false;
 			
 			if (FlxG.mouse.justPressed) {
@@ -615,7 +615,7 @@ class LauncherMenu extends ScriptedModule {
 		
 		if (!pressed && FlxG.touches != null) {
 			for (touch in FlxG.touches.list) {
-				if (touch.justPressed() && button.overlapsPoint(touch.getScreenPosition())) {
+				if (touch.justPressed() && button.overlapsPoint(touch.getWorldPosition(extraCam))) {
 					pressed = true;
 					break;
 				}

@@ -9,9 +9,9 @@
 	
 	"license": "MIT",
 	
-	"api_version": "0.8.0",
+	"api_version": "0.8.9",
 	"mod_version": "4.0.0",
-	
+
 	"dependencies": {
 		"beast-engine": ">=1.0.0-0 <2.0.0-0"
 	}
